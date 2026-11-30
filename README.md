@@ -154,3 +154,19 @@ emission-monitoring/
 ## 持续维护
 
 [开发与验收说明](docs/MAINTENANCE.md)：自动检查、回归测试与演示边界。
+
+### 脱硫与废水离线模拟化验
+
+在“离线化验”菜单登记人工采样结果。分析员、监督员和管理员可登记，登录用户可查阅。录入人和登记时间由服务记录，同一样品编号可登记多个指标，类别、采样点、采样时间和来源须一致。身份信息冲突或同项指标重复录入返回 409。样品时间须带时区，台账按 UTC 保存。脱硫与废水采用各自的指标及单位，仅保存离线化验结果，不进入在线折算、告警和合规统计。
+
+在已有库升级前备份数据库，从 backend 目录执行 `python -m migrations.001_chemistry_lab`，该命令可重复执行。应用启动时也会创建缺少的表。
+
+`GET /api/chemistry-lab/catalog` 查看类别、指标与单位；`POST /api/chemistry-lab` 登记；`GET /api/chemistry-lab?sample_id=DEMO-01` 追溯化验单与录入审计。以下均为虚构训练数据，不含现场标准或操作建议。
+
+```json
+{"category":"DESULFURIZATION","sample_id":"DEMO-01","sample_point":"虚构浆液样点","sampled_at":"2025-01-02T12:34:00+08:00","analyte":"SLURRY_PH","value":6.1,"unit":"pH","source":"MANUAL_LAB","source_ref":"模拟单-1"}
+```
+
+```json
+{"category":"WASTEWATER","sample_id":"DEMO-02","sample_point":"虚构废水样点","sampled_at":"2025-01-02T12:34:00+08:00","analyte":"COD","value":12.5,"unit":"mg/L","source":"MANUAL_LAB","source_ref":"模拟单-2"}
+```
