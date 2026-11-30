@@ -18,6 +18,7 @@ from app.models.report import EmissionReport
 
 from app.api import auth, units, cems, readings, alerts, standards, reports, dashboard
 from app.api.deps import hash_password
+from app.api import lab
 
 _ = (User, Unit, EmissionPoint, CemsDevice, EmissionReading, EmissionAlert, EmissionStandard, EmissionReport)
 
@@ -88,6 +89,7 @@ app.include_router(alerts.router)
 app.include_router(standards.router)
 app.include_router(reports.router)
 app.include_router(dashboard.router)
+app.include_router(lab.router)
 
 
 @app.get("/health", tags=["系统"])

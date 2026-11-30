@@ -21,6 +21,7 @@ export default function Layout() {
     { key: '/cems', icon: <ApiOutlined />, label: 'CEMS 设备' },
     { key: '/alerts', icon: <AlertOutlined />, label: '超标告警' },
     { key: '/reports', icon: <ProfileOutlined />, label: '排放报表' },
+    { key: '/chemistry-lab', icon: <ProfileOutlined />, label: '离线化验' },
   ]
 
   return (

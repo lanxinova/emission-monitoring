@@ -8,6 +8,7 @@ import CemsList from './pages/CemsList'
 import RealtimeBoard from './pages/RealtimeBoard'
 import AlertList from './pages/AlertList'
 import ReportList from './pages/ReportList'
+import ChemistryLab from './pages/ChemistryLab'
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const token = useAuthStore((s) => s.token)
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="cems" element={<CemsList />} />
           <Route path="alerts" element={<AlertList />} />
           <Route path="reports" element={<ReportList />} />
+          <Route path="chemistry-lab" element={<ChemistryLab />} />
         </Route>
       </Routes>
     </BrowserRouter>
